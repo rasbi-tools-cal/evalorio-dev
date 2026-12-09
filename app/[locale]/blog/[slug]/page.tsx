@@ -13,7 +13,7 @@ import { ogLocale } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/urls"
 
 // Every article is prerendered for its own language; unknown slugs are a plain 404.
-export const revalidate = 86400
+export const revalidate = false
 export const dynamicParams = false
 
 // Generates both segments here (every article in its own language) instead of relying on the

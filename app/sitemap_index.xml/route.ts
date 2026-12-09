@@ -1,7 +1,8 @@
 import { generateSitemaps } from "@/app/sitemap"
 import { SITE_URL } from "@/lib/env"
 
-export const revalidate = 3600
+// Only time-based refresh left in the app: ~2 tiny regenerations a day so new listings reach search engines.
+export const revalidate = 86400
 
 /** Sitemap index: one URL to submit to search engines, listing every chunk of app/sitemap.ts. */
 export async function GET() {

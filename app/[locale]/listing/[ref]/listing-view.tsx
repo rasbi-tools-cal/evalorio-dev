@@ -4,7 +4,6 @@ import { getFormatter, getTranslations } from "next-intl/server"
 import { ContactCard } from "@/components/listing/contact-card"
 import { Gallery } from "@/components/listing/gallery"
 import { ReportDialog, ShareButton } from "@/components/listing/listing-actions"
-import { ListingViewBeacon } from "@/components/listing/view-beacon"
 import { FavoriteButton } from "@/components/listings/favorite-button"
 import { ListingCard } from "@/components/listings/listing-card"
 import { ListingLocationMap } from "@/components/map"
@@ -178,7 +177,6 @@ export async function ListingView({ listing, locale, title, preview = false }: {
   return (
     <div className="page-container pb-28 lg:pb-16">
       {listing.status === "active" && !preview && <JsonLd data={jsonLd} />}
-      {listing.status === "active" && !preview && <ListingViewBeacon listingId={listing.id} />}
       {listing.status === "active" && !preview && (
         <div className="bg-background/95 fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t px-4 py-3 backdrop-blur lg:hidden">
           <p className="font-heading text-lg font-bold">

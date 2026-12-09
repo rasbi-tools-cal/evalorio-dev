@@ -5,7 +5,7 @@ import { STATIC_CONTENT } from "@/lib/static-content"
 import { absoluteUrl } from "@/lib/urls"
 
 // Static content: regenerated at most once a day.
-export const revalidate = 86400
+export const revalidate = false
 
 const page = STATIC_CONTENT["about"]
 
