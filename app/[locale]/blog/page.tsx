@@ -21,7 +21,7 @@ async function blogAlternates(locale: Locale): Promise<Metadata["alternates"]> {
 }
 
 // Articles change only on deploy; regenerate at most once a day.
-export const revalidate = 86400
+export const revalidate = false
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
   const locale = await pageLocale(params)

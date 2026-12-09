@@ -3,9 +3,9 @@ import { parseFilters } from "@/lib/search/filters"
 import { SearchView, searchMetadata } from "./search-view"
 
 // ISR: the unfiltered search page (what crawlers and most links hit) is generated on its first visit
-// and served from the CDN, refreshed at most hourly. URLs with filter/page/sort/view parameters are
+// and served from the CDN, never refreshed on a timer, only on demand (revalidatePath when listings change) or by a deploy. URLs with filter/page/sort/view parameters are
 // rewritten to the dynamic twin at /[locale]/filtered/... (see searchRewrites in next.config.mjs).
-export const revalidate = 3600
+export const revalidate = false
 
 export function generateStaticParams() {
   return []

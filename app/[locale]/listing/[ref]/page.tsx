@@ -7,9 +7,9 @@ import { listingPath } from "@/lib/urls"
 import { slugify } from "@/lib/utils"
 import { ListingView, listingMetadata, listingTitle } from "./listing-view"
 
-// ISR: each listing page is generated on its first visit and refreshed at most hourly. Edits,
+// ISR: each listing page is generated on its first visit and never refreshed on a timer. Edits,
 // approvals and status changes revalidate it immediately (revalidatePath in the server actions).
-export const revalidate = 3600
+export const revalidate = false
 
 export function generateStaticParams() {
   return []

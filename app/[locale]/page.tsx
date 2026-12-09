@@ -14,8 +14,8 @@ import { getCitiesBySlugs, latestListings } from "@/lib/listings/queries"
 import { localizedAlternates, ogLocale } from "@/lib/seo"
 import { absoluteUrl, searchPath } from "@/lib/urls"
 
-// Shows the latest listings: regenerated hourly (approvals revalidate it immediately).
-export const revalidate = 3600
+// Shows the latest listings: no timer, regenerated only when listings change (revalidatePath) or on deploy.
+export const revalidate = false
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = await pageLocale(params)
