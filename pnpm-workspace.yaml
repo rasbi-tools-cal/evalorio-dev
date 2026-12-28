@@ -8,3 +8,5 @@ allowBuilds:
 overrides:
   browserslist: ^4.28.7
   baseline-browser-mapping: ^2.11.0
+  cross-spawn: ^7.1.2
+  source-map-js: ^1.2.4
